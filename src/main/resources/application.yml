@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:mem:storefrontdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+spring:
+  rabbitmq:
+    queue:
+      product-change-availability: product.change.availability
+    listener:
+      simple:
+        concurrency: 1
+        max-concurrency: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
+# queue name used by consumer
+rabbit:
+  queue:
+    product-change-availability: ${spring.rabbitmq.queue.product-change-availability}
